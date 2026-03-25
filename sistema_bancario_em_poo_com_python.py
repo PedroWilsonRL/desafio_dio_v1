@@ -2,7 +2,6 @@ from abc import ABC, abstractmethod
 from datetime import datetime
 
 
-# Transações (Interface)
 class Transacao(ABC):
 
     @abstractmethod
@@ -10,7 +9,6 @@ class Transacao(ABC):
         pass
 
 
-# Depósito
 class Deposito(Transacao):
     def __init__(self, valor):
         self.valor = valor
@@ -20,7 +18,6 @@ class Deposito(Transacao):
             conta.historico.adicionar_transacao(self)
 
 
-# Saque
 class Saque(Transacao):
     def __init__(self, valor):
         self.valor = valor
@@ -30,7 +27,6 @@ class Saque(Transacao):
             conta.historico.adicionar_transacao(self)
 
 
-# Histórico
 class Historico:
     def __init__(self):
         self.transacoes = []
@@ -43,7 +39,6 @@ class Historico:
         })
 
 
-# Conta
 class Conta:
     def __init__(self, cliente, numero, agencia="0001"):
         self.saldo = 0.0
@@ -72,7 +67,6 @@ class Conta:
         return True
 
 
-# Conta Corrente
 class ContaCorrente(Conta):
     def __init__(self, cliente, numero, limite=500, limite_saques=3):
         super().__init__(cliente, numero)
@@ -96,7 +90,6 @@ class ContaCorrente(Conta):
         return False
 
 
-# Cliente
 class Cliente:
     def __init__(self, endereco):
         self.endereco = endereco
@@ -109,7 +102,6 @@ class Cliente:
         self.contas.append(conta)
 
 
-# Pessoa Física
 class PessoaFisica(Cliente):
     def __init__(self, nome, cpf, data_nascimento, endereco):
         super().__init__(endereco)
@@ -118,7 +110,6 @@ class PessoaFisica(Cliente):
         self.data_nascimento = data_nascimento
 
 
-# EXEMPLO DE USO
 if __name__ == "__main__":
     cliente = PessoaFisica("Pedro", "12345678900", "01-01-2000", "Anápolis")
 
